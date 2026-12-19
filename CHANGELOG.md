@@ -4,12 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
-## [0.53] 2026-10-??
+## [0.53] 2026-11-25
 
 ### Added
 
-- `mwc64k2a2` generator.
 - `mwc64_2p58` generator: better documentation.
+- `mwc64k2a2`, `mwc128_x32`, `mwc59`, `sirius128` generators.
+- `xoshiro256pp_mod` generator: slightly faster version of `xoroshiro256pp`
+  designed by [andanteyk](https://github.com/andanteyk)
+- `all_pairs` flag for the birthday spacings test, allows to select between
+  DIEHARD (`all_pairs=0`) and Klykova-2002 (`all_pairs=1`) statistics.
+  The default one is the `all_pairs=0` (DIEHARD) variant, but Klykova-2002 is
+  slightly less biased. Thanks to matx-phillip for the interesting
+  [bugreport](https://github.com/alvoskov/SmokeRand/issues/34).
+
+### Changed
+
+- Improved documentation on birthday spacings and maxoft tests in the
+  [tests documentation](docs/tests.md) file.
 
 ### Bugfix
 
@@ -19,6 +31,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
   32-bit outputs, now fills with 64-bit integers.
 - Built-in version info was fixed.
 - Some doxygen documentation corrections for `rwc16446` and `rwc4157`.
+- `swb53dec`: bug in the engine (also an internal self-test was added).
+- `gap16_count0` test: wrong computation of the `[X; 0; X]` gap frequency
+  was fixed (problems with in the `last0_pos` index `gap16_count0_mainloop`
+  function; it caused doubled frequencies of the `[X; 0; X]` gaps among
+  the `[X; Y; X]` gap).
 
 ## [0.52] 2026-10-15
 

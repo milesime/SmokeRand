@@ -4,20 +4,49 @@
  * (scrambler) that hides its artefacts.
  * @details
  *
- * (9,8)>=16 TiB; smokerand full; TestU01 small/crush/big: +IL/+HI/+LO
- * (13,7)>=16 TiB; smokerand full; TestU01 small/crush/big: +IL/+HI/+LO
- * (99,35)>=16 TiB; TestU01 small/crush/big: +IL/+HI/+LO
+ * Full tests for scrambled generators:
  *
- * Fast check:
+ *  Generator | PractRand 0.96 | SmokeRand 0.53 | TestU01
+ * -----------|----------------|----------------|-------------
+ *  9-8-sc    | >= 16 TiB      | full           | +IL/+HI/+LO
+ *  13-7-sc   | >= 16 TiB      | full           | +IL/+HI/+LO
+ *  99-35-sc  | >= 16 TiB      | full           | +IL/+HI/+LO
  *
- * (26,4)
- * (30,6)  
- * (67,59)
- * (71,47)
- * (77,56)
- * (89,11)
- * (98,90)
- * (117,50)
+ * Full tests for decimated generators (`SWB64_DECIM 3`):
+ *
+ *  Generator | PractRand 0.96 | SmokeRand 0.53 | TestU01
+ * -----------|----------------|----------------|-------------
+ *  9-8-dec   | 128 GiB*       | fails full     | fails Crush
+ *  13-7-dec  | >= 16 TiB      | passes full    | +IL/+HI/+LO
+ *  99-35-dec | >= 16 TiB      | passes full    | +IL/+HI/+LO
+ *
+ * "128 GiB" means "fails at 256 GiB"
+ * 
+ * Fast tests for scrambled generators:
+ *
+ *  Generator | SmokeRand 0.53 | PractRand 0.96
+ * -----------|----------------|----------------
+ *  26-4-sc   | full           | >= 1 TiB
+ *  30-6-sc   | full           | >= 4 TiB
+ *  67-59-sc  | full           | >= 1 TiB
+ *  71-47-sc  | full           | >= 1 TiB
+ *  77-56-sc  | full           | >= 1 TiB
+ *  89-11-sc  | full           | >= 1 TiB
+ *  98-90-sc  | full           | >= 1 TiB
+ *  117-50-sc | full           | >= 1 TiB
+ *
+ * Fast tests for decimated generators:
+ *
+ *  Generator   | SmokeRand 0.53
+ * -------------|----------------
+ *  26-4-dec    | full
+ *  30-6-dec    | full
+ *  67-59-dec   | full
+ *  71-47-dec   | full
+ *  77-56-dec   | full
+ *  89-11-dec   | full
+ *  98-90-dec   | full
+ *  117-50-dec  | full
  *
  * Python code for verification:
  *
@@ -64,6 +93,7 @@
 PRNG_CMODULE_PROLOG
 
 #define SWB64_DECIM 3
+//#define SWB64_DECIM 0
 
 #define SWB64_UPDATE_BUFFER(r_swb, s_swb) \
     for (int j = 0; j < s_swb; j++) { \
@@ -159,7 +189,10 @@ SWB64DEC_TEMPLATE(98, 90)
 SWB64DEC_TEMPLATE(117, 50)
 
 
-
+/**
+ * @brief An internal self-test based on the `SWB(2**64,7,13)[*]` generator.
+ * Uses reference values obtained by the Python 3.x script.
+ */
 static int run_self_test(const CallerAPI *intf)
 {
     static const uint64_t u_ref[16] = { // For r=13, s=7
