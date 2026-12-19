@@ -232,7 +232,7 @@ static void BSpaceHistogram_init(BSpaceHistogram *obj, const BSpaceNDOptions *op
 }
 
 
-inline void BSpaceHistogram_add(BSpaceHistogram *obj, const BSpaceNPairs *elem)
+static inline void BSpaceHistogram_add(BSpaceHistogram *obj, const BSpaceNPairs *elem)
 {
     if (elem->eqcmp < obj->nbins) {
         obj->eqcmp_freq[elem->eqcmp]++;

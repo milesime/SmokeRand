@@ -82,7 +82,7 @@ static inline int64_t component(uint32_t *s,
     return p;
 }
 
-inline uint32_t make_seed(const CallerAPI *intf, const uint64_t m)
+static inline uint32_t make_seed(const CallerAPI *intf, const uint64_t m)
 {
     uint32_t seed;
     do {
